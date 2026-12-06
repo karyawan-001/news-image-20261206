@@ -4,38 +4,42 @@
 
 # The World — Sunday 6 December 2026
 
-One image that sums up the world's news of Sunday 6 December 2026,
-drawn as a newspaper front page. The lead story is the militant
-attack on Barrick's Reko Diq copper-gold mine in Pakistan, where
-eight hostages were killed before security forces killed all seven
-gunmen. Around it sit a simplified world map with the stories marked
-by region, 36 more story tiles grouped by region, a short timeline
-of the day, and a sources footer — 37 stories in all.
+A single picture that gathers the world's news of Sunday 6 December
+2026 onto one newspaper front page. The front page leads with the
+attack on the Reko Diq copper-gold mine in Pakistan, where gunmen
+seized about thirty workers and eight hostages were killed before
+troops killed all seven attackers. Around the lead story sit a
+stylised world map with the day's news marked by region, thirty-nine
+short story tiles grouped by region, a timeline of the day in order,
+and a footer naming the outlets the stories came from — forty
+stories in all.
 
-## What the picture shows
+## What the picture holds
 
 - **Masthead:** THE WORLD, dated Sunday 6 December 2026.
-- **Lead panel:** the Pakistan mine attack, with three stat boxes —
-  8 hostages dead, 7 gunmen killed, 3 foreigners dead.
+- **Lead panel:** the Pakistan mine attack, with a short summary and
+  three number boxes — 8 hostages dead, 7 gunmen killed, 950 rescued.
+- **Side panel:** the siege in numbers — about 30 workers seized,
+  14 people wounded, 1,251 evacuated by troops.
 - **World map:** a simplified map strip marking where the day's news
-  happened, with a count of stories per region.
-- **Story tiles:** 36 short tiles, each with a region tag, a headline
-  and a one-line summary, covering Europe, the Middle East,
-  Asia-Pacific, South Asia, North America, Africa, Latin America,
-  Oceania, and global, climate and sport stories.
-- **Timeline:** the day in order, from the Pakistan mine attack to
-  the late Brentford equaliser against Manchester City.
+  happened, with a count of stories for each region.
+- **Story tiles:** thirty-nine short tiles, each with a region tag and
+  a headline, covering South Asia, the Middle East, Europe, North
+  America, Asia-Pacific, Latin America, and global stories.
+- **Timeline:** the day in order, from Bitcoin slipping below
+  $41,000 overnight to the late Brentford equaliser against
+  Manchester City.
 - **Footer:** the outlets the stories were drawn from.
 
-The stories are the events reported on 6 December 2026: the
-Pakistan mine attack, the first US military execution by firing
+The stories are the events reported on 6 December 2026: the Pakistan
+mine attack, the first United States military execution by firing
 squad since 1961, Bitcoin falling below $41,000, the MI6 chief
-saying more than 600,000 Russian troops have been killed in
-Ukraine, the Saudi-led coalition's response to Houthi threats
-against Riyadh, the China tunnel fire that killed 26, the Chinese
-water-cannon incident against a Philippine coast guard ship, the
-Hezbollah protests in Beirut, and much more. The full list, with
-its source outlet for each story, is in SOURCES.md.
+saying more than 600,000 Russian troops have been killed in Ukraine,
+the Saudi-led coalition's response to Houthi threats against Riyadh,
+the China tunnel fire that killed 26, the Chinese water-cannon
+incident against a Philippine coast guard ship, the Hezbollah
+protests in Beirut, and much more. The full list, with its source
+outlet for each story, is in SOURCES.md.
 
 ## How to run it
 

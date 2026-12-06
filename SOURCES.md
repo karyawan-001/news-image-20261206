@@ -2,153 +2,132 @@
 
 Every story drawn on the image, with the outlet that carried it.
 Stories were gathered on the morning of 6 December 2026 (WIB)
-from the day's editions — Japan Today / SimpleLife's 6 December
-page, Dateline Wire, Newspresso's Today list, The Daily Jagran's
-6 December headlines, Reuters, AP, CNN, BBC, SCMP, FIFA and
-Chess.com — and cross-checked across sources wherever possible.
-Most stories are Saturday's events as carried in Sunday's
-editions: the build ran at 07:05 WIB, just after the UTC day
-began, so the freshest items are the overnight developments
-reported into 6 December in Asian time.
+from the day's editions — the 6 December pages of SimpleLife,
+The Daily Jagran and WH News, plus Reuters, AP, CNN, BBC, SCMP,
+CNBC, Al Jazeera, Inshorts, Bahjom, NBC News, Military.com and
+the clubs' own match reports — and cross-checked across sources
+wherever possible. Most stories are Saturday's events as carried in
+Sunday's editions: the build ran just after the UTC day began,
+so the freshest items are the overnight developments reported
+into 6 December in Asian time.
 
 ## Lead story
 
 1. Militants attack Barrick's Reko Diq copper-gold mine in
    Balochistan, Pakistan: 8 hostages killed, including one
    Australian and two South African nationals and five Pakistanis;
-   all seven gunmen killed; one Pakistani soldier killed in the
-   firefight — SCMP / Japan Today / Al Jazeera / Dateline Wire
+   all seven gunmen killed; about 30 workers seized; 14 wounded;
+   1,251 people evacuated — CNN / AP / SCMP / Al Jazeera / TBS News
 
-## Story tiles
+## South Asia
 
-2. MI6 chief Blaise Metreweli, speaking at the Doha Forum on
-   Saturday: more than 600,000 Russian troops killed in Ukraine,
-   over 1.6 million casualties, about 50,000 killed or wounded a
-   month — CNN / AP / Japan Today
-3. Russian missile strikes hit Kyiv again on Saturday —
-   CNN / AP (photographs dated Saturday 5 December)
-4. Saudi-led coalition launches a "decisive military response"
-   to Houthi attacks after the Houthis threaten Riyadh sites —
-   Japan Today / Reuters / AFP
-5. Hezbollah leader Naim Qassem vows open-ended protests as
-   Beirut unrest enters its fifth day — Dateline Wire / Newspresso
-6. Outgoing UN chief António Guterres, at the Doha Forum:
-   the Strait of Hormuz could reopen if the US respects Iran's
-   right to enrich uranium — Ming Pao / SimpleLife
-7. US investigating whether friendly fire downed an F-16 near
-   Iran; Iran claims it recovered the drone boat that rescued
-   the pilot — Wall Street Journal / SimpleLife / WH News
-8. Indian-flagged tanker MT Desh Viraat hit by an unknown
-   projectile at Fujairah Anchorage on Saturday; all 33 Indian
-   crew safe — Newspresso / Dateline Wire
-9. Iran's foreign minister Araghchi, at the Doha Forum: US war
-   goals have failed, only a negotiated solution can end the
-   war — Peter's World / News Live
-10. Truck fire in the Jikeng tunnel on the Shenyang-Haikou
-    expressway, Fujian: 26 killed. The fire broke out late
-    Friday and was reported on Saturday — Japan Today / state
-    media / Dateline Wire
-11. Reuters reports China tested a satellite-based missile
-    interception in late October (Shiyan-33), the first publicly
-    known demonstration of its kind — Reuters via LTN / SimpleLife
-12. China Coast Guard uses a water cannon against Philippine
-    Coast Guard vessel BRP Teresa Magbanua on Saturday, after
-    the Philippine ship challenged the Chinese research vessel
-    Tan Suo Er Hao, nine days inside the Philippine EEZ —
-    Reuters / Philippine Coast Guard / The Chronicle
-13. Taiwan Premier Cho Jung-tai refuses countersignature for
-    the 11th time, blocking over NT$1 trillion in spending —
-    LTN / SimpleLife
-14. Seoul says North Korea's first nuclear submarine is
-    nearing completion — Peter's World (single source; see
-    IMPROVEMENT.md)
-15. PM Narendra Modi attends the 61st DGPs and IGPs
-    conference at IISER Tirupati — The Daily Jagran (6 December
-    headlines)
-16. India and Angola ink seven MoUs and agreements after a
-    Joint Commission Meeting — The Daily Jagran (6 December
-    headlines)
-17. Goa and Sikkim call special Assembly sessions for
-    11 December to consider ratifying the women's quota bill —
-    Newspresso
-18. Finance Minister Nirmala Sitharaman warns global risks
-    persist as India tackles inflation; Brent near $92 a
-    barrel — Newspresso
+2. Prime Minister Narendra Modi attends the 61st All India
+   Conference of Directors General of Police at IISER in Tirupati,
+   Andhra Pradesh — The Daily Jagran
+3. Five-judge Supreme Court bench to hear on December 8 pleas
+   challenging the 2023 law on CEC and EC appointments —
+   The Daily Jagran
+4. Four Bangladeshi security personnel killed and three people,
+   including a border guard, abducted in a suspected Kuki-Chin
+   National Front ambush in the Chittagong Hill Tracts — Inshorts
+5. Nepal confirms thousands more deaths from the August floods —
+   WH News
+6. Henna recognised by UNESCO as Intangible Cultural Heritage,
+   taking India's total to 17 — The Daily Jagran
+
+## Middle East
+
+7. Saudi-led coalition launches a response as Houthis threaten
+   Riyadh — SimpleLife
+8. A navy commander is among four Syrian officers killed in a
+   Houthi attack in Saudi Arabia, officials say — NBC News
+9. UN report says Israel and Hezbollah may have committed war
+   crimes in the Lebanon conflict — WH News
+10. Israel approves foreign peacekeepers for a Gaza deployment,
+    an initial pilot of the International Stabilization Force —
+    WH News
+11. Israel's president tasks Gadi Eisenkot with forming a
+    government after a deadlocked election — WH News
+12. UN chief says the Strait of Hormuz could reopen if the US
+    respects Iran's nuclear rights — SimpleLife
+
+## Europe
+
+13. UK spy chief says over 600,000 Russian troops have been
+    killed in Ukraine — SimpleLife
+14. Shopping mall and opera house hit as Russia unleashes
+    daytime attacks on Kyiv — NBC News
+15. Five killed in a fire at Russia's Sarov nuclear research
+    center — WH News
+16. Estonia closes its road and pedestrian border crossings
+    with Russia for at least six months, citing national
+    security — WH News
+17. Trump says Putin is unlikely to attend the G20 summit in
+    Florida on December 14-15 — WH News
+18. Ukraine is unlikely to receive an invitation from the US
+    to attend the G20 leaders' summit — Inshorts
+
+## North America
+
 19. Former US Army major Nidal Hasan executed by firing squad
-    at Fort Hood on Saturday, the first US military execution
-    since 1961 — BBC / Japan Today / Newspresso
-20. Trump names UN Ambassador Mike Waltz as White House press
-    secretary, starting 1 January 2027 — The Daily Jagran /
-    Dateline Wire / News Live
-21. Trump warns firms not building in the US could face 300%
-    tariffs, speaking at the Ronald Reagan Presidential Library
-    — UDN / SimpleLife
-22. Nvidia delays its quarterly 10-Q filing over material
-    weaknesses in internal controls; CEO Jensen Huang and
-    ex-executive Jay Puri are subjects of an independent
-    investigation — UDN / SimpleLife / Argus
-23. Man shot by ICE agents in San Antonio, 48-year-old Jose
-    Marcos Izaguirre, in critical but stable condition —
-    PBS / SimpleLife
-24. Luigi Mangione says he is "not a hero" and apologises in
-    a letter to the judge; his lawyers ask for a 25-year
-    maximum sentence — BBC / SCMP
-25. Trump renames the San Bernardino National Forest after
-    John Wayne — Dateline Wire
-26. EA shuts down BioWare and cuts 400 jobs; the next Mass
-    Effect is cancelled — Dateline Wire
-27. APP candidate alleges an attack on a campaign venue and
-    protests at the Rivers Government House, Nigeria —
-    Channels TV via AfricaFrontPage (Saturday 5 December)
-28. Cuba condemns a plane dropping leaflets over a violation
-    of its airspace — News Live (6 December listing; single
-    source; see IMPROVEMENT.md)
-29. Sydney Sixers beat Perth Scorchers by one wicket to win
-    the WBBL final — Dateline Wire
-30. Bitcoin falls below $41,000, the lowest since January
-    2024, about 50% down in a month; $3.5–3.9bn in derivatives
-    liquidated; fear index at record lows — CNBC via JBizNews /
-    TradingView / The Street
-31. OpenAI and Anthropic say their models found weaknesses in
-    the cryptography underlying internet security and are
-    accelerating safeguards — The Verge via SimpleLife /
-    Dateline Wire
-32. Fortnite Infinite adds a first-person mode, Runs and
-    Avengers — Dateline Wire
-33. Brentford 1–1 Manchester City: Haaland penalty, Igor
-    Thiago's 88th-minute equaliser — Dateline Wire (6 December
-    01:02) / OneFootball / NBC Sports
-34. Chelsea beat Liverpool 3–0 at Stamford Bridge: Caicedo,
-    Emegha, Estêvão; Barcola sent off — OneFootball /
-    NBC Sports / Fanat
-35. Isack Hadjar claims his maiden F1 pole position at the
-    Abu Dhabi Grand Prix — Dateline Wire / GodsView
-36. Ghana (Zakaria scores five in a 7–0 win over Papua New
-    Guinea) and South Africa (3–0 over Uzbekistan) advance to
-    the final phase of Women's World Cup qualifying —
-    Reuters / FIFA
-37. World Chess Championship, Game 10, on Sunday 6 December
-    (15:00 CET): Gukesh must win, trailing Sindarov 3.5–5.5
-    after Friday's Game 9 draw — Chess.com / Lichess /
-    ChessBase
+    at Fort Hood, Texas — the first US military execution since
+    1961 and the first by firing squad since 1945 — AP / US Army /
+    CNN / Military.com
+20. Trump picks UN Ambassador Mike Waltz as the next White House
+    press secretary, starting January 1, 2027 — WH News /
+    The Daily Jagran
+21. Democrats seek leverage over an Iran war in shutdown talks —
+    SimpleLife
+22. US House passes a bill to let state attorneys general and
+    victims sue the federal government for access to unredacted
+    Epstein records — WH News
+23. Senate Democrats re-elect Chuck Schumer as their majority
+    leader, defeating a challenge 38-12 — WH News
+24. House Democrats secure at least 258 seats, their largest
+    majority since 1992 — WH News
+25. Former Trump adviser John Bolton jailed for six months for
+    mishandling classified material — WH News / Bahjom
+26. US economy lost 6,000 jobs in November while the
+    unemployment rate fell to 4% — Inshorts
 
-## Left out on purpose
+## Asia-Pacific
 
-The following stories were checked and dropped because they
-were first reported before the 6 December news cycle, even
-though some aggregators still carried them on 6 December:
+27. A truck fire in the Jikeng tunnel on the Shenyang-Haikou
+    expressway in Fujian province kills 26 people — WH News /
+    SimpleLife
+28. Chinese Coast Guard uses water cannons twice against a
+    Philippine Coast Guard vessel in the Philippines' Exclusive
+    Economic Zone — Inshorts
+29. Reuters reports China tested satellite-based missile
+    interception — SimpleLife
+30. North Korea's Kim Jong Un travels to China for a first
+    state visit, touring Tianjin — WH News / NBC News
+31. Indonesia showcases a $194-billion investment pipeline at
+    the inaugural New Asia Forum in Bali — The Daily Jagran
+32. Ex-husband and former in-laws of Hong Kong socialite Abby
+    Choi found guilty of murder — NBC News
 
-- Warren Buffett dies at 96 (reported 4 December)
-- Papua unrest kills at least 62 in Indonesia (4 December)
-- Fire kills five at Russia's Sarov nuclear centre (4 December)
-- John Bolton sentenced to six months (4 December)
-- TSMC breaks ground on fifth Arizona fab with Trump (4 December)
-- First-ever Trump–Xi–Putin trilateral summit, Shenzhen (4 December)
-- US jobs fall 6,000 in November (4 December)
-- Kennedy Center allowed to close for two-year renovation (4 December)
-- Edmundo González returns to Venezuela after exile (3 December)
-- Henna recognised by UNESCO; India's total reaches 17 (adopted 3 December)
-- Sarkozy's five-year sentence upheld on appeal (30 November)
-- Haiti forces retake the Maranatha neighbourhood (30 November)
-- Zelensky offers a ceasefire along the front line (29 November)
-- Trump weighs a Cuba air assault, ABC reports (30 November)
+## Latin America
+
+33. Exiled opposition leader Edmundo Gonzalez returns to
+    Venezuela — WH News
+34. Paraguayan prosecutors charge former first lady Leticia
+    Ocampos with money laundering and complicity in illicit
+    enrichment — WH News
+35. Paraguay's President Santiago Pena impeached and placed
+    under house arrest after the Ueno Bank collapse — WH News
+36. Chile fines French runners over damage to an ancient
+    hillside site — NBC News
+
+## Global
+
+37. Bitcoin falls below $41,000, its lowest since January 2024,
+    roughly halved in a month on AI and quantum encryption
+    fears — CNBC / CryptoNews / TradingView
+38. AI pioneer Jaan Tallinn tells the BBC that governments
+    must act now on AI threats — BBC via Bahjom
+39. Brentford 1-1 Manchester City: Igor Thiago's 88th-minute
+    equaliser cancels out Erling Haaland's penalty —
+    Manchester City / Sky Sports / Brentford FC
+40. Vatican report: nuns and friars abused by superiors —
+    WH News

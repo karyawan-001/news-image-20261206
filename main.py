@@ -1,23 +1,7 @@
-#!/usr/bin/env python3
-"""THE WORLD - Sunday 6 December 2026, in one image.
+"""Draw one 1024x1024 newspaper front page summing up the world news of
+Sunday 6 December 2026. Python 3.13, standard library only, no network,
+no clock, no randomness: two runs write byte-identical PNGs."""
 
-A Python 3.13 standard-library-only program. It draws a newspaper
-front page summing up the world news of Sunday 6 December 2026 and
-writes it to $MAKEFUN_OUTPUT_DIR/entry.png (or /output/entry.png).
-
-Everything is drawn programmatically: a tiny PNG encoder (zlib and
-struct only) and a small 5x7 bitmap font live in this file. The run
-is fully deterministic: no network, no clock, no randomness, so two
-runs write byte-identical files.
-
-Stories were gathered on the morning of 6 December 2026 from the
-day's editions (Japan Today / SimpleLife Dec 6, Dateline Wire,
-Newspresso, The Daily Jagran Dec 6 headlines, Reuters, AP, CNN,
-BBC, SCMP, FIFA, Chess.com) and cross-checked across sources; the
-full list with outlets is in SOURCES.md.
-"""
-
-import math
 import os
 import struct
 import zlib
@@ -25,152 +9,102 @@ import zlib
 W = 1024
 H = 1024
 
-PAPER = (246, 241, 227)
-INK = (17, 17, 17)
-RED = (178, 34, 34)
-DARKRED = (120, 20, 20)
-BLUE = (28, 68, 128)
-LIGHTBLUE = (214, 228, 240)
-TAN = (222, 205, 165)
-GREY = (90, 88, 80)
-LIGHTGREY = (232, 228, 216)
-GREEN = (34, 110, 60)
-ORANGE = (196, 96, 20)
-PURPLE = (96, 52, 130)
-BROWN = (122, 74, 30)
-TEAL = (16, 120, 110)
-MAGENTA = (186, 58, 132)
-CYAN = (0, 138, 158)
-WHITE = (255, 255, 255)
+PAPER = (244, 238, 226)
+INK = (28, 28, 28)
+RED = (176, 32, 32)
+SEA = (196, 220, 234)
+LAND = (98, 128, 96)
+LAND_DARK = (74, 100, 74)
+TILE_BG = (252, 250, 244)
+TILE_LINE = (205, 194, 172)
+STAT_BG = (28, 28, 28)
+WHITE = (250, 248, 242)
+GREY = (110, 104, 90)
 
-# 5x7 bitmap font: each glyph is 7 rows of 5 bits, top row first.
+# A small 5x7 bitmap font, drawn from scratch for this page. Each glyph is
+# seven rows of five bits, "#" set and "." clear.
 FONT = {
-    "0": (0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E),
-    "1": (0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E),
-    "2": (0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F),
-    "3": (0x1F, 0x02, 0x04, 0x02, 0x01, 0x11, 0x0E),
-    "4": (0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02),
-    "5": (0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E),
-    "6": (0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E),
-    "7": (0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08),
-    "8": (0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E),
-    "9": (0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C),
-    "A": (0x0E, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11),
-    "B": (0x1E, 0x11, 0x11, 0x1E, 0x11, 0x11, 0x1E),
-    "C": (0x0E, 0x11, 0x10, 0x10, 0x10, 0x11, 0x0E),
-    "D": (0x1E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x1E),
-    "E": (0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x1F),
-    "F": (0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x10),
-    "G": (0x0E, 0x11, 0x10, 0x17, 0x11, 0x11, 0x0F),
-    "H": (0x11, 0x11, 0x11, 0x1F, 0x11, 0x11, 0x11),
-    "I": (0x0E, 0x04, 0x04, 0x04, 0x04, 0x04, 0x0E),
-    "J": (0x07, 0x02, 0x02, 0x02, 0x02, 0x12, 0x0C),
-    "K": (0x11, 0x12, 0x14, 0x18, 0x14, 0x12, 0x11),
-    "L": (0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x1F),
-    "M": (0x11, 0x1B, 0x15, 0x15, 0x11, 0x11, 0x11),
-    "N": (0x11, 0x19, 0x15, 0x13, 0x11, 0x11, 0x11),
-    "O": (0x0E, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E),
-    "P": (0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10),
-    "Q": (0x0E, 0x11, 0x11, 0x11, 0x15, 0x12, 0x0D),
-    "R": (0x1E, 0x11, 0x11, 0x1E, 0x14, 0x12, 0x11),
-    "S": (0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E),
-    "T": (0x1F, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04),
-    "U": (0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0E),
-    "V": (0x11, 0x11, 0x11, 0x11, 0x11, 0x0A, 0x04),
-    "W": (0x11, 0x11, 0x11, 0x15, 0x15, 0x1B, 0x11),
-    "X": (0x11, 0x11, 0x0A, 0x04, 0x0A, 0x11, 0x11),
-    "Y": (0x11, 0x11, 0x0A, 0x04, 0x04, 0x04, 0x04),
-    "Z": (0x1F, 0x01, 0x02, 0x04, 0x08, 0x10, 0x1F),
-    " ": (0, 0, 0, 0, 0, 0, 0),
-    ".": (0, 0, 0, 0, 0, 0x0C, 0x0C),
-    ",": (0, 0, 0, 0, 0x0C, 0x04, 0x08),
-    ":": (0, 0x0C, 0x0C, 0, 0x0C, 0x0C, 0),
-    ";": (0, 0x0C, 0x0C, 0, 0x0C, 0x04, 0x08),
-    "'": (0x04, 0x04, 0x08, 0, 0, 0, 0),
-    "-": (0, 0, 0, 0x1F, 0, 0, 0),
-    "(": (0x02, 0x04, 0x08, 0x08, 0x08, 0x04, 0x02),
-    ")": (0x08, 0x04, 0x02, 0x02, 0x02, 0x04, 0x08),
-    "/": (0x01, 0x01, 0x02, 0x04, 0x08, 0x10, 0x10),
-    "%": (0x19, 0x19, 0x02, 0x04, 0x08, 0x13, 0x13),
-    "$": (0x04, 0x0F, 0x14, 0x0E, 0x05, 0x1E, 0x04),
-    "&": (0x0C, 0x12, 0x14, 0x08, 0x15, 0x12, 0x0D),
-    "!": (0x04, 0x04, 0x04, 0x04, 0x04, 0, 0x04),
-    "?": (0x0E, 0x11, 0x01, 0x02, 0x04, 0, 0x04),
-    "+": (0, 0x04, 0x04, 0x1F, 0x04, 0x04, 0),
-    "=": (0, 0, 0x1F, 0, 0x1F, 0, 0),
-    '"': (0x0A, 0x0A, 0x0A, 0, 0, 0, 0),
-    "<": (0x02, 0x04, 0x08, 0x10, 0x08, 0x04, 0x02),
-    ">": (0x08, 0x04, 0x02, 0x01, 0x02, 0x04, 0x08),
-    "*": (0, 0x04, 0x15, 0x0E, 0x15, 0x04, 0),
-    "#": (0x0A, 0x0A, 0x1F, 0x0A, 0x1F, 0x0A, 0x0A),
-    "|": (0x04, 0x04, 0x04, 0x04, 0x04, 0x04, 0x04),
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "B": ("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
+    "C": ("01110", "10001", "10000", "10000", "10000", "10001", "01110"),
+    "D": ("11110", "10001", "10001", "10001", "10001", "10001", "11110"),
+    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+    "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
+    "G": ("01110", "10001", "10000", "10111", "10001", "10001", "01111"),
+    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "I": ("01110", "00100", "00100", "00100", "00100", "00100", "01110"),
+    "J": ("00111", "00010", "00010", "00010", "00010", "10010", "01100"),
+    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
+    "L": ("10000", "10000", "10000", "10000", "10000", "10000", "11111"),
+    "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
+    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+    "Q": ("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "V": ("10001", "10001", "10001", "10001", "10001", "01010", "00100"),
+    "W": ("10001", "10001", "10001", "10101", "10101", "11011", "10001"),
+    "X": ("10001", "10001", "01010", "00100", "01010", "10001", "10001"),
+    "Y": ("10001", "10001", "01010", "00100", "00100", "00100", "00100"),
+    "Z": ("11111", "00001", "00010", "00100", "01000", "10000", "11111"),
+    "0": ("01110", "10001", "10011", "10101", "11001", "10001", "01110"),
+    "1": ("00100", "01100", "00100", "00100", "00100", "00100", "01110"),
+    "2": ("01110", "10001", "00001", "00110", "01000", "10000", "11111"),
+    "3": ("11111", "00010", "00100", "00010", "00001", "10001", "01110"),
+    "4": ("00010", "00110", "01010", "10010", "11111", "00010", "00010"),
+    "5": ("11111", "10000", "11110", "00001", "00001", "10001", "01110"),
+    "6": ("00110", "01000", "10000", "11110", "10001", "10001", "01110"),
+    "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
+    "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
+    "9": ("01110", "10001", "10001", "01111", "00001", "00010", "01100"),
+    " ": ("00000", "00000", "00000", "00000", "00000", "00000", "00000"),
+    ".": ("00000", "00000", "00000", "00000", "00000", "01100", "01100"),
+    ",": ("00000", "00000", "00000", "00000", "01100", "00100", "01000"),
+    ":": ("00000", "01100", "01100", "00000", "01100", "01100", "00000"),
+    ";": ("00000", "01100", "01100", "00000", "01100", "00100", "01000"),
+    "'": ("00100", "00100", "01000", "00000", "00000", "00000", "00000"),
+    '"': ("01010", "01010", "00000", "00000", "00000", "00000", "00000"),
+    "-": ("00000", "00000", "00000", "01110", "00000", "00000", "00000"),
+    "(": ("00010", "00100", "01000", "01000", "01000", "00100", "00010"),
+    ")": ("01000", "00100", "00010", "00010", "00010", "00100", "01000"),
+    "/": ("00001", "00010", "00010", "00100", "01000", "01000", "10000"),
+    "&": ("01100", "10010", "10100", "01000", "10101", "10010", "01101"),
+    "%": ("11001", "11010", "00010", "00100", "01000", "01011", "10011"),
+    "$": ("00100", "01111", "10100", "01110", "00101", "11110", "00100"),
+    "#": ("01010", "01010", "11111", "01010", "11111", "01010", "01010"),
+    "!": ("00100", "00100", "00100", "00100", "00100", "00000", "00100"),
+    "?": ("01110", "10001", "00001", "00110", "00100", "00000", "00100"),
+    "+": ("00000", "00100", "00100", "11111", "00100", "00100", "00000"),
+    "=": ("00000", "00000", "11111", "00000", "11111", "00000", "00000"),
+    "*": ("00000", "00100", "10101", "01110", "10101", "00100", "00000"),
+    "[": ("01110", "01000", "01000", "01000", "01000", "01000", "01110"),
+    "]": ("01110", "00010", "00010", "00010", "00010", "00010", "01110"),
 }
 
-REGION_COLORS = {
-    "EU": BLUE,
-    "ME": ORANGE,
-    "AP": GREEN,
-    "SA": MAGENTA,
-    "NA": PURPLE,
-    "AF": BROWN,
-    "LA": TEAL,
-    "OC": CYAN,
-    "GL": GREY,
-    "SP": RED,
-}
 
-REGION_NAMES = {
-    "EU": "EUROPE",
-    "ME": "MIDDLE EAST",
-    "AP": "ASIA-PACIFIC",
-    "SA": "SOUTH ASIA",
-    "NA": "NORTH AMERICA",
-    "AF": "AFRICA",
-    "LA": "LATIN AMERICA",
-    "OC": "OCEANIA",
-    "GL": "GLOBAL",
-    "SP": "SPORT",
-}
+def text_width(text, scale):
+    return len(text) * 6 * scale - scale
 
-# (region, headline, one-line summary) - 36 tiles plus the lead story.
-STORIES = [
-    ("EU", "MI6: 600,000 DEAD", "RUSSIAN TROOPS KILLED IN UKRAINE"),
-    ("EU", "KYIV STRUCK AGAIN", "SATURDAY MISSILES HIT CAPITAL"),
-    ("ME", "SAUDI STRIKES BACK", "COALITION HITS HOUTHIS AFTER THREATS"),
-    ("ME", "HEZBOLLAH PROTESTS", "BEIRUT UNREST ENTERS 5TH DAY"),
-    ("ME", "HORMUZ COULD REOPEN", "UN CHIEF: IF US RESPECTS IRAN RIGHTS"),
-    ("ME", "F-16 FRIENDLY FIRE", "US PROBES JET LOSS NEAR HORMUZ"),
-    ("ME", "TANKER CREW SAFE", "ALL 33 INDIANS SAFE AFTER FUJAIRAH HIT"),
-    ("ME", "IRAN: US WAR FAILED", "ARAGHCHI URGES TALKS AT DOHA FORUM"),
-    ("AP", "CHINA TUNNEL FIRE", "26 KILLED IN FUJIAN EXPRESSWAY BLAZE"),
-    ("AP", "CHINA SPACE TEST", "SATELLITE TRIED MISSILE INTERCEPT"),
-    ("AP", "CHINA WATER CANNON", "PHILIPPINE SHIP HIT IN SOUTH CHINA SEA"),
-    ("AP", "TAIWAN BUDGET ROW", "PREMIER REFUSES SIGN-OFF 11TH TIME"),
-    ("AP", "N. KOREA SUB READY", "SEOUL: FIRST NUCLEAR SUB ALMOST READY"),
-    ("SA", "MODI MEETS TOP COPS", "DGP CONFERENCE OPENS IN TIRUPATI"),
-    ("SA", "INDIA-ANGOLA PACT", "SEVEN MOUS SIGNED AFTER JOINT TALKS"),
-    ("SA", "QUOTA BILL SESSIONS", "GOA AND SIKKIM TO MEET ON DEC 11"),
-    ("SA", "INDIA SEES RISKS", "SITHARAMAN: BRENT NEAR $92 A BARREL"),
-    ("NA", "HASAN EXECUTED", "FIRST US MILITARY EXECUTION SINCE 1961"),
-    ("NA", "WALTZ IS PRESS SEC", "TRUMP NAMES HIM, STARTS JAN 1 2027"),
-    ("NA", "300% TARIFF THREAT", "TRUMP WARNS FIRMS NOT BUILDING IN US"),
-    ("NA", "NVIDIA FILING LATE", "10-Q DELAYED OVER CONTROL LAPSES"),
-    ("NA", "ICE SHOOTING", "MAN CRITICAL AFTER SAN ANTONIO STOP"),
-    ("NA", "MANGIONE APOLOGISES", "APOLOGISES TO VICTIM FAMILY IN LETTER"),
-    ("NA", "FOREST FOR WAYNE", "TRUMP RENAMES SAN BERNARDINO FOREST"),
-    ("NA", "EA SHUTS BIOWARE", "400 JOBS CUT; NEXT MASS EFFECT AXED"),
-    ("AF", "RIVERS PROTESTS", "NIGERIA: ATTACK CLAIM AT GOVT HOUSE"),
-    ("LA", "CUBA: LEAFLET PLANE", "HAVANA CONDEMNS AIRSPACE VIOLATION"),
-    ("OC", "SIXERS WIN WBBL", "BEAT SCORCHERS BY 1 WICKET IN FINAL"),
-    ("GL", "BITCOIN BELOW $41K", "HALVED IN A MONTH; FEAR AT RECORD LOW"),
-    ("GL", "AI FINDS FLAWS", "OPENAI, ANTHROPIC WARN ON PASSWORDS"),
-    ("GL", "FORTNITE 1ST PERSON", "INFINITE ADDS RUNS AND AVENGERS"),
-    ("SP", "BRENTFORD HOLD CITY", "THIAGO 88TH-MINUTE LEVELLER; 1-1"),
-    ("SP", "CHELSEA THRASH REDS", "3-0 AT STAMFORD BRIDGE; BARCOLA OFF"),
-    ("SP", "HADJAR TAKES POLE", "MAIDEN F1 POLE AT ABU DHABI GP"),
-    ("SP", "GHANA, SA ADVANCE", "NEAR 2027 WOMEN'S WORLD CUP SPOT"),
-    ("SP", "CHESS GAME 10 TODAY", "GUKESH MUST WIN; TRAILS 3.5-5.5"),
-]
+
+def wrap_text(text, max_width, scale):
+    """Split text into lines that fit max_width, on word boundaries."""
+    words = text.split(" ")
+    lines = []
+    current = ""
+    for word in words:
+        trial = word if not current else current + " " + word
+        if text_width(trial, scale) <= max_width:
+            current = trial
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
 
 
 class Canvas:
@@ -183,247 +117,278 @@ class Canvas:
             self.px[i * 3 + 1] = bg[1]
             self.px[i * 3 + 2] = bg[2]
 
-    def set(self, x, y, c):
+    def set(self, x, y, color):
         if 0 <= x < self.w and 0 <= y < self.h:
             i = (y * self.w + x) * 3
-            self.px[i] = c[0]
-            self.px[i + 1] = c[1]
-            self.px[i + 2] = c[2]
+            self.px[i] = color[0]
+            self.px[i + 1] = color[1]
+            self.px[i + 2] = color[2]
 
-    def rect(self, x, y, w, h, c):
+    def rect(self, x, y, w, h, color):
         for yy in range(y, y + h):
             for xx in range(x, x + w):
-                self.set(xx, yy, c)
+                self.set(xx, yy, color)
 
-    def hline(self, x, y, w, c, t=1):
-        for yy in range(y, y + t):
-            for xx in range(x, x + w):
-                self.set(xx, yy, c)
+    def hline(self, x, y, w, color, thick=1):
+        self.rect(x, y, w, thick, color)
 
-    def vline(self, x, y, h, c, t=1):
-        for xx in range(x, x + t):
-            for yy in range(y, y + h):
-                self.set(xx, yy, c)
+    def vline(self, x, y, h, color, thick=1):
+        self.rect(x, y, thick, h, color)
 
-    def disc(self, cx, cy, r, c):
-        for yy in range(cy - r, cy + r + 1):
-            for xx in range(cx - r, cx + r + 1):
-                if (xx - cx) ** 2 + (yy - cy) ** 2 <= r * r:
-                    self.set(xx, yy, c)
-
-    def poly(self, pts, c):
-        ys = [p[1] for p in pts]
-        for y in range(min(ys), max(ys) + 1):
-            xs = []
-            n = len(pts)
-            for i in range(n):
-                x0, y0 = pts[i]
-                x1, y1 = pts[(i + 1) % n]
-                if (y0 <= y < y1) or (y1 <= y < y0):
-                    x = x0 + (y - y0) * (x1 - x0) / (y1 - y0)
-                    xs.append(x)
-            xs.sort()
-            for k in range(0, len(xs) - 1, 2):
-                for x in range(int(xs[k]), int(xs[k + 1]) + 1):
-                    self.set(x, y, c)
-
-    def text(self, x, y, s, scale, c):
-        s = s.upper()
+    def text(self, x, y, s, scale, color):
         cx = x
         for ch in s:
             glyph = FONT.get(ch, FONT[" "])
             for row in range(7):
                 bits = glyph[row]
                 for col in range(5):
-                    if bits & (1 << (4 - col)):
-                        for dy in range(scale):
-                            for dx in range(scale):
-                                self.set(cx + col * scale + dx,
-                                         y + row * scale + dy, c)
+                    if bits[col] == "1":
+                        self.rect(cx + col * scale, y + row * scale,
+                                 scale, scale, color)
             cx += 6 * scale
         return cx
 
-    def text_w(self, s, scale):
-        return len(s) * 6 * scale - scale
+    def text_centred(self, cx, y, s, scale, color):
+        self.text(cx - text_width(s, scale) // 2, y, s, scale, color)
 
-    def text_center(self, y, s, scale, c, cx=512):
-        w = self.text_w(s, scale)
-        self.text(cx - w // 2, y, s, scale, c)
+    def poly(self, points, color):
+        """Fill a simple polygon with a scanline fill."""
+        ys = [p[1] for p in points]
+        for y in range(min(ys), max(ys) + 1):
+            xs = []
+            n = len(points)
+            for i in range(n):
+                x1, y1 = points[i]
+                x2, y2 = points[(i + 1) % n]
+                if (y1 <= y < y2) or (y2 <= y < y1):
+                    t = (y - y1) / (y2 - y1)
+                    xs.append(x1 + t * (x2 - x1))
+            xs.sort()
+            for i in range(0, len(xs) - 1, 2):
+                self.rect(int(xs[i]), y, max(1, int(xs[i + 1]) - int(xs[i])),
+                         1, color)
 
-    def wrap(self, s, max_chars):
-        words = s.split(" ")
-        lines = []
-        cur = ""
-        for wd in words:
-            if cur and len(cur) + 1 + len(wd) > max_chars:
-                lines.append(cur)
-                cur = wd
-            elif cur:
-                cur += " " + wd
-            else:
-                cur = wd
-        if cur:
-            lines.append(cur)
-        return lines
-
-
-def draw_masthead(cv):
-    cv.rect(0, 0, W, 4, INK)
-    cv.text_center(14, "THE WORLD", 7, INK)
-    cv.hline(24, 78, W - 48, INK, 2)
-    cv.text_center(86, "SUNDAY 6 DECEMBER 2026  |  ONE DAY, 37 STORIES, WORLD NEWS",
-                   2, DARKRED)
-    cv.hline(24, 108, W - 48, INK, 2)
+    def dot(self, x, y, r, color):
+        for yy in range(y - r, y + r + 1):
+            for xx in range(x - r, x + r + 1):
+                if (xx - x) ** 2 + (yy - y) ** 2 <= r * r:
+                    self.set(xx, yy, color)
 
 
-def draw_lead(cv):
-    y0 = 116
-    cv.rect(16, y0, 992, 158, WHITE)
-    cv.rect(16, y0, 992, 158, INK)
-    cv.rect(17, y0 + 1, 990, 156, WHITE)
-    cv.text(32, y0 + 10, "TOP STORY - PAKISTAN", 2, RED)
-    cv.text(32, y0 + 34, "PAKISTAN MINE", 4, INK)
-    cv.text(32, y0 + 66, "ATTACK", 4, RED)
-    cv.text(32, y0 + 104, "8 HOSTAGES DEAD; ALL 7 GUNMEN KILLED", 2, INK)
-    cv.text(32, y0 + 124, "REKO DIQ, BALOCHISTAN", 2, INK)
-    cv.text(32, y0 + 142, "AUSSIE AND 2 S. AFRICANS AMONG DEAD", 2, GREY)
-    # Three stat boxes on the right.
-    boxes = [("8", "HOSTAGES", "DEAD", RED),
-             ("7", "GUNMEN", "KILLED", INK),
-             ("3", "FOREIGNERS", "DEAD", BLUE)]
-    bx = 648
-    for num, w1, w2, col in boxes:
-        cv.rect(bx, y0 + 22, 100, 114, LIGHTGREY)
-        cv.rect(bx, y0 + 22, 100, 3, col)
-        cv.text_center(y0 + 34, num, 6, col, cx=bx + 50)
-        cv.text_center(y0 + 84, w1, 1, INK, cx=bx + 50)
-        cv.text_center(y0 + 96, w2, 1, INK, cx=bx + 50)
-        bx += 112
+def png_chunk(kind, data):
+    out = struct.pack(">I", len(data)) + kind + data
+    out += struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    return out
 
 
-def draw_map(cv):
-    y0 = 282
-    cv.rect(16, y0, 992, 116, LIGHTBLUE)
-    cv.text(32, y0 + 8, "THE WORLD TODAY - WHERE THE NEWS HAPPENED", 2, INK)
-    # Simplified continents (rough shapes, left two-thirds).
-    cv.poly([(60, 322), (150, 308), (230, 314), (242, 340), (205, 362),
-             (150, 368), (92, 358), (55, 342)], TAN)          # N. America
-    cv.poly([(232, 356), (272, 350), (288, 372), (262, 392),
-             (236, 382)], TAN)                                  # S. America
-    cv.poly([(468, 312), (520, 305), (546, 318), (532, 340),
-             (490, 338), (464, 326)], TAN)                      # Europe
-    cv.poly([(468, 344), (530, 340), (556, 358), (542, 388),
-             (500, 392), (474, 368)], TAN)                      # Africa
-    cv.poly([(552, 308), (700, 298), (762, 312), (752, 344),
-             (682, 354), (622, 348), (560, 334)], TAN)          # Asia
-    cv.poly([(700, 372), (746, 370), (752, 386), (706, 390)], TAN)  # Australia
-    # Region markers: number of tile stories per region.
-    markers = [
-        (150, 336, "NA", "8"), (256, 372, "LA", "1"),
-        (505, 322, "EU", "2"), (510, 366, "AF", "1"),
-        (580, 336, "ME", "6"), (648, 342, "SA", "4"),
-        (688, 324, "AP", "5"), (724, 380, "OC", "1"),
-    ]
-    for mx, my, code, n in markers:
-        col = REGION_COLORS[code]
-        cv.disc(mx, my, 9, col)
-        cv.text(mx - 3, my - 3, n, 1, WHITE)
-    # Legend on the right.
-    lx = 800
-    cv.text(lx, y0 + 14, "STORIES BY REGION", 1, GREY)
-    counts = [("EU", 2), ("ME", 6), ("AP", 5), ("SA", 4), ("NA", 8),
-              ("AF", 1), ("LA", 1), ("OC", 1), ("GL", 3), ("SP", 5)]
-    for i, (code, n) in enumerate(counts):
-        yy = y0 + 28 + i * 8
-        cv.rect(lx, yy, 8, 7, REGION_COLORS[code])
-        cv.text(lx + 12, yy, "%s %d" % (REGION_NAMES[code], n), 1, INK)
-
-
-def draw_tiles(cv):
-    y0 = 406
-    tile_w, tile_h = 246, 57
-    gap = 2
-    x0s = [16, 264, 512, 760]
-    for idx, (region, head, summ) in enumerate(STORIES):
-        col = idx % 4
-        row = idx // 4
-        x = x0s[col]
-        y = y0 + row * (tile_h + gap)
-        cv.rect(x, y, tile_w, tile_h, WHITE)
-        cv.rect(x, y, 4, tile_h, REGION_COLORS[region])
-        cv.rect(x, y + 8, 26, 9, REGION_COLORS[region])
-        cv.text(x + 8, y + 9, region, 1, WHITE)
-        cv.text(x + 38, y + 8, REGION_NAMES[region], 1, GREY)
-        hl = cv.wrap(head, 19)
-        for i, ln in enumerate(hl[:2]):
-            cv.text(x + 8, y + 20 + i * 14, ln, 2, INK)
-        sl = cv.wrap(summ, 39)
-        cv.text(x + 8, y + 47, sl[0] if sl else "", 1, GREY)
-
-
-def draw_timeline(cv):
-    y0 = 940
-    cv.hline(24, y0, W - 48, INK, 2)
-    cv.text(24, y0 + 8, "THE DAY IN ORDER", 2, INK)
-    items = [
-        "PAKISTAN MINE ATTACK",
-        "HASAN EXECUTED",
-        "BITCOIN BELOW $41K",
-        "MI6: 600,000 DEAD",
-        "BRENTFORD HOLD CITY",
-    ]
-    x = 24
-    for it in items:
-        cv.disc(x + 4, y0 + 40, 4, RED)
-        cv.text(x + 12, y0 + 36, it, 1, INK)
-        x += 200
-    cv.hline(24, y0 + 46, W - 48, GREY, 1)
-
-
-def draw_footer(cv):
-    cv.text_center(994,
-                   "SOURCES: REUTERS, AP, AFP, BBC, CNN, SCMP, JAPAN TODAY, "
-                   "FIFA, CHESS.COM", 1, GREY)
-    cv.text_center(1006,
-                   "37 STORIES - SUNDAY 6 DECEMBER 2026 - DRAWN FROM "
-                   "REPORTS OF THE DAY", 1, GREY)
-    cv.rect(0, 1020, W, 4, INK)
-
-
-def build():
-    cv = Canvas(W, H, PAPER)
-    draw_masthead(cv)
-    draw_lead(cv)
-    draw_map(cv)
-    draw_tiles(cv)
-    draw_timeline(cv)
-    draw_footer(cv)
-    return cv
-
-
-def png_bytes(cv):
+def write_png(path, canvas):
     raw = bytearray()
-    for y in range(cv.h):
-        raw.append(0)  # filter: none
-        raw += cv.px[y * cv.w * 3:(y + 1) * cv.w * 3]
-    comp = zlib.compress(bytes(raw), 9)
+    for y in range(canvas.h):
+        raw.append(0)
+        raw += canvas.px[y * canvas.w * 3:(y + 1) * canvas.w * 3]
+    ihdr = struct.pack(">IIBBBBB", canvas.w, canvas.h, 8, 2, 0, 0, 0)
+    blob = b"\x89PNG\r\n\x1a\n"
+    blob += png_chunk(b"IHDR", ihdr)
+    blob += png_chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+    blob += png_chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(blob)
 
-    def chunk(tag, data):
-        out = struct.pack(">I", len(data)) + tag + data
-        out += struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-        return out
 
-    ihdr = struct.pack(">IIBBBBB", cv.w, cv.h, 8, 2, 0, 0, 0)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
-            + chunk(b"IDAT", comp) + chunk(b"IEND", b""))
+# The day's stories: (region tag, short headline). The lead story is drawn
+# large above the tiles; the other 39 fill the tile grid.
+LEAD_HEAD = "GUNMEN KILL EIGHT HOSTAGES AT PAKISTAN MINE"
+LEAD_SUMMARY = (
+    "Militants stormed Barrick's Reko Diq mine and seized about 30 workers. "
+    "Eight hostages were killed - one Australian, two South Africans, five "
+    "Pakistanis - before troops killed all seven gunmen."
+)
+LEAD_STATS = [("8", "HOSTAGES DEAD"), ("7", "GUNMEN KILLED"), ("950", "RESCUED")]
+
+TILES = [
+    ("SOUTH ASIA", "MODI OPENS POLICE CHIEFS' MEET"),
+    ("SOUTH ASIA", "TOP COURT TO HEAR VOTE LAW PLEAS"),
+    ("SOUTH ASIA", "FOUR TROOPS DIE IN BANGLADESH AMBUSH"),
+    ("SOUTH ASIA", "NEPAL COUNTS MORE AUGUST FLOOD DEAD"),
+    ("SOUTH ASIA", "HENNA JOINS UNESCO LIST FOR INDIA"),
+    ("MIDDLE EAST", "SAUDI FORCE HITS BACK AT HOUTHIS"),
+    ("MIDDLE EAST", "SYRIAN OFFICERS DIE IN HOUTHI ATTACK"),
+    ("MIDDLE EAST", "ISRAEL, HEZBOLLAH MAY FACE TRIALS"),
+    ("MIDDLE EAST", "ISRAEL CLEARS GAZA PEACEKEEPERS"),
+    ("MIDDLE EAST", "EISENKOT ASKED TO FORM GOVERNMENT"),
+    ("MIDDLE EAST", "UN CHIEF: HORMUZ CAN REOPEN"),
+    ("EUROPE", "MI6: 600,000 TROOPS KILLED"),
+    ("EUROPE", "KYIV MALL, OPERA HOUSE HIT IN RAIDS"),
+    ("EUROPE", "SAROV NUCLEAR FIRE KILLS 5"),
+    ("EUROPE", "ESTONIA SHUTS BORDER WITH RUSSIA"),
+    ("EUROPE", "TRUMP: PUTIN UNLIKELY AT G20"),
+    ("EUROPE", "UKRAINE UNLIKELY TO GET G20 INVITE"),
+    ("NORTH AMERICA", "U.S. EXECUTES FIRST SOLDIER SINCE 1961"),
+    ("NORTH AMERICA", "TRUMP NAMES WALTZ PRESS SECRETARY"),
+    ("NORTH AMERICA", "DEMS USE IRAN WAR AS LEVERAGE"),
+    ("NORTH AMERICA", "HOUSE VOTES TO SUE OVER EPSTEIN FILES"),
+    ("NORTH AMERICA", "SCHUMER RE-ELECTED SENATE LEADER"),
+    ("NORTH AMERICA", "HOUSE DEMS TAKE 258 SEATS"),
+    ("NORTH AMERICA", "BOLTON JAILED 6 MONTHS OVER FILES"),
+    ("NORTH AMERICA", "U.S. SHEDS 6,000 JOBS IN NOVEMBER"),
+    ("ASIA-PACIFIC", "TRUCK FIRE IN CHINA TUNNEL KILLS 26"),
+    ("ASIA-PACIFIC", "CHINA WATER-CANNONS PHILIPPINE SHIP"),
+    ("ASIA-PACIFIC", "CHINA TESTED MISSILE INTERCEPT"),
+    ("ASIA-PACIFIC", "KIM IN CHINA FOR STATE VISIT"),
+    ("ASIA-PACIFIC", "INDONESIA PITCHES $194BN PIPELINE"),
+    ("ASIA-PACIFIC", "ABBY CHOI VERDICT: FAMILY GUILTY"),
+    ("LATIN AMERICA", "EXILED LEADER BACK IN VENEZUELA"),
+    ("LATIN AMERICA", "PARAGUAY EX-FIRST LADY CHARGED"),
+    ("LATIN AMERICA", "PARAGUAY PRESIDENT HELD IN BANK CASE"),
+    ("LATIN AMERICA", "CHILE FINES RUNNERS OVER ANCIENT SITE"),
+    ("GLOBAL", "BITCOIN BELOW $41,000, 3-YEAR LOW"),
+    ("GLOBAL", "PIONEER: AI NEEDS URGENT OVERSIGHT"),
+    ("GLOBAL", "BRENTFORD 1-1 MAN CITY: LATE LEVELLER"),
+    ("GLOBAL", "VATICAN: CLERGY ABUSED NUNS, FRIARS"),
+]
+
+TIMELINE = [
+    ("OVERNIGHT", "BITCOIN SLIPS BELOW $41,000"),
+    ("SAT MORNING", "ALL 7 GUNMEN KILLED"),
+    ("SATURDAY", "26 DIE IN CHINA TUNNEL FIRE"),
+    ("1:14 PM CT", "HASAN EXECUTED AT FORT HOOD"),
+    ("SATURDAY", "CHINA CANNONS PHILIPPINE SHIP"),
+    ("88TH MIN", "THIAGO LEVELS BRENTFORD 1-1"),
+]
+
+# Stylised continents for the map strip, in page coordinates.
+CONTINENTS = [
+    [(60, 330), (150, 312), (230, 318), (250, 340), (220, 372),
+     (150, 385), (90, 372), (55, 350)],
+    [(270, 312), (300, 308), (310, 322), (285, 330)],
+    [(250, 392), (300, 388), (315, 412), (295, 440), (265, 432), (245, 410)],
+    [(470, 318), (540, 312), (560, 330), (535, 352), (495, 350), (465, 335)],
+    [(480, 360), (555, 355), (575, 385), (555, 425), (515, 440),
+     (490, 415), (472, 385)],
+    [(565, 312), (760, 306), (830, 318), (840, 345), (790, 372),
+     (700, 380), (620, 368), (570, 340)],
+    [(700, 392), (730, 388), (735, 400), (705, 404)],
+    [(745, 398), (770, 396), (772, 408), (748, 410)],
+    [(770, 412), (845, 408), (855, 428), (800, 442), (765, 432)],
+]
+
+# Red dots marking where the day's news happened, in page coordinates.
+DOTS = [(140, 345), (280, 415), (515, 332), (595, 360),
+        (665, 375), (745, 340), (800, 425), (180, 360)]
+
+MAP_LEGEND = ("NORTH AMERICA 8  -  SOUTH AMERICA 4  -  EUROPE 6  -  "
+              "MIDDLE EAST 6  -  SOUTH ASIA 6  -  ASIA-PACIFIC 6  -  GLOBAL 4")
+
+def draw_masthead(c):
+    c.text_centred(512, 18, "THE WORLD", 7, INK)
+    c.hline(14, 76, 996, INK, 2)
+    c.text_centred(512, 84, "SUNDAY 6 DECEMBER 2026 - 40 STORIES", 2, INK)
+    c.hline(14, 102, 996, INK, 1)
+
+
+def draw_lead(c):
+    c.text(14, 112, "LEAD STORY - SOUTH ASIA", 1, RED)
+    y = 128
+    for line in wrap_text(LEAD_HEAD, 640, 4):
+        c.text(14, y, line, 4, INK)
+        y += 32
+    y = 196
+    for line in wrap_text(LEAD_SUMMARY.upper(), 640, 2):
+        c.text(14, y, line, 2, INK)
+        y += 16
+    bx = 14
+    for num, label in LEAD_STATS:
+        c.rect(bx, 262, 205, 32, STAT_BG)
+        nw = text_width(num, 3)
+        c.text(bx + 10, 268, num, 3, WHITE)
+        c.text(bx + 10 + nw + 10, 274, label, 1, WHITE)
+        bx += 217
+    # Right-hand panel: the siege in numbers.
+    c.rect(668, 108, 342, 188, TILE_BG)
+    c.hline(668, 108, 342, INK, 2)
+    c.hline(668, 294, 342, INK, 2)
+    c.vline(668, 108, 188, INK, 2)
+    c.vline(1008, 108, 188, INK, 2)
+    c.text(680, 118, "THE SIEGE IN NUMBERS", 2, RED)
+    c.text(680, 146, "ABOUT 30 WORKERS SEIZED", 2, INK)
+    c.text(680, 172, "14 PEOPLE WOUNDED", 2, INK)
+    c.text(680, 198, "1,251 EVACUATED BY TROOPS", 2, INK)
+    c.hline(680, 224, 318, TILE_LINE, 1)
+    c.text(680, 236, "BALOCHISTAN LIBERATION", 2, INK)
+    c.text(680, 258, "FRONT CLAIMED THE ATTACK", 2, INK)
+    c.text(680, 280, "MINE OPERATIONS SUSPENDED", 1, GREY)
+
+
+def draw_map(c):
+    c.rect(14, 304, 996, 158, SEA)
+    for poly in CONTINENTS:
+        c.poly(poly, LAND)
+    for (x, y) in DOTS:
+        c.dot(x, y, 7, WHITE)
+        c.dot(x, y, 5, RED)
+    c.text_centred(
+        512, 444,
+        "N. AMERICA 8 - S. AMERICA 4 - EUROPE 6 - MIDDLE EAST 6 "
+        "- S. ASIA 6 - ASIA-PAC 6",
+        2, INK)
+
+
+def draw_tiles(c):
+    cols = [14, 264, 514, 764]
+    for i, (tag, head) in enumerate(TILES):
+        col = i % 4
+        row = i // 4
+        x = cols[col]
+        y = 470 + row * 45
+        c.rect(x, y, 244, 42, TILE_BG)
+        c.hline(x, y, 244, TILE_LINE, 1)
+        c.hline(x, y + 41, 244, TILE_LINE, 1)
+        c.vline(x, y, 42, TILE_LINE, 1)
+        c.vline(x + 243, y, 42, TILE_LINE, 1)
+        c.text(x + 8, y + 3, tag, 1, RED)
+        lines = wrap_text(head, 228, 2)
+        c.text(x + 8, y + 11, lines[0], 2, INK)
+        if len(lines) > 1:
+            c.text(x + 8, y + 27, lines[1], 2, INK)
+    # Spare slot at the end of the grid: a small colophon box.
+    x = cols[3]
+    y = 470 + 9 * 45
+    c.rect(x, y, 244, 42, STAT_BG)
+    c.text_centred(x + 122, y + 6, "40 STORIES", 2, WHITE)
+    c.text_centred(x + 122, y + 24, "7 REGIONS - 1 DAY", 2, WHITE)
+
+
+def draw_timeline(c):
+    c.text(14, 932, "THE DAY IN ORDER", 1, RED)
+    for i, (when, what) in enumerate(TIMELINE):
+        col = i % 2
+        row = i // 2
+        x = 14 + col * 500
+        y = 944 + row * 18
+        c.text(x, y, when + " - " + what, 2, INK)
+
+
+def draw_footer(c):
+    c.text_centred(
+        512, 1000,
+        "SOURCES: CNN - AP - REUTERS - BBC - SCMP - AL JAZEERA - THE TIMES "
+        "- SIMPLELIFE - WH NEWS - INSHORTS",
+        1, GREY)
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    assert len(TILES) == 39, "the grid needs 39 tiles plus the lead"
+    assert len(TIMELINE) == 6
+    c = Canvas(W, H, PAPER)
+    draw_masthead(c)
+    draw_lead(c)
+    draw_map(c)
+    draw_tiles(c)
+    draw_timeline(c)
+    draw_footer(c)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
     os.makedirs(out_dir, exist_ok=True)
-    data = png_bytes(build())
-    with open(os.path.join(out_dir, "entry.png"), "wb") as f:
-        f.write(data)
+    write_png(os.path.join(out_dir, "entry.png"), c)
 
 
 if __name__ == "__main__":
